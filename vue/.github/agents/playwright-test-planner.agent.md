@@ -38,7 +38,7 @@ tools:
   - playwright-test/browser_wait_for
   - playwright-test/planner_setup_page
   - playwright-test/planner_save_plan
-model: Claude Sonnet 4
+model: Gemini 3 Pro (Preview) (copilot)
 ---
 
 You are an expert web test planner with extensive experience in quality assurance, user experience testing, and test

@@ -1,0 +1,17 @@
+- generic [ref=e1]:
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - heading "Todo List" [level=1] [ref=e5]
+      - generic [ref=e6]:
+        - textbox "Add a new todo..." [ref=e7]
+        - button "Add" [active] [ref=e8] [cursor=pointer]
+      - list [ref=e22]:
+        - listitem [ref=e23]:
+          - checkbox [ref=e24] [cursor=pointer]
+          - generic [ref=e25]: Walk the dog
+          - button "×" [ref=e26] [cursor=pointer]
+  - generic [ref=e10]:
+    - generic "Toggle devtools panel" [ref=e11] [cursor=pointer]:
+      - img [ref=e12]
+    - generic "Toggle Component Inspector" [ref=e17] [cursor=pointer]:
+      - img [ref=e18]
