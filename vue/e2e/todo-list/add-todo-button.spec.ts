@@ -10,7 +10,7 @@ test.describe('Adding Todos', () => {
     await expect(page.getByRole('heading', { name: 'Todo List' })).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Add a new todo...' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Add' })).toBeVisible();
-    await expect(page.getByText('No todos yet! Add one above.')).toBeVisible();
+    await expect(page.getByText('No todos yet. Add one above!')).toBeVisible();
 
     // 2. Click the 'Add a new todo...' text input and type 'Buy groceries'
     await page.getByRole('textbox', { name: 'Add a new todo...' }).fill('Buy groceries');

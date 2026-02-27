@@ -33,7 +33,7 @@ const addTodo = () => {
 const toggleTodo = (id) => {
   const todo = todos.value.find(t => t.id === id)
   if (todo) {
-    todo.completed = todo.completed ? todo.completed : !todo.completed;
+    todo.completed = !todo.completed;
   }
 }
 
@@ -72,7 +72,7 @@ const deleteTodo = (id) => {
       </ul>
     </template>
 
-    <p v-if="todos.length === 0" class="empty-state">No todos yet. Add one above!</p>
+    <p v-if="pendingTodos.length === 0" class="empty-state">No todos yet. Add one above!</p>
 
     <template v-if="completedTodos.length > 0">
       <div class="section-divider">
