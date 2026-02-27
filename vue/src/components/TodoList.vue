@@ -1,25 +1,38 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, watch } from 'vue'
+
+const STORAGE_KEY = 'vue-todos'
 
 const newTodo = ref('')
-const todos = ref([])
+const duplicateError = ref(false)
+const todos = ref(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'))
+
+watch(todos, (val) => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(val))
+}, { deep: true })
+
+const pendingTodos = computed(() => todos.value.filter(t => !t.completed))
+const completedTodos = computed(() => todos.value.filter(t => t.completed))
 
 const addTodo = () => {
-  if (newTodo.value.trim()) {
-    todos.value.push({
-      id: Date.now(),
-      text: newTodo.value,
-      completed: false
-    })
-    newTodo.value = ''
+  const text = newTodo.value.trim()
+  if (!text) return
+
+  const isDuplicate = todos.value.some(t => t.text.toLowerCase() === text.toLowerCase())
+  if (isDuplicate) {
+    duplicateError.value = true
+    setTimeout(() => (duplicateError.value = false), 2000)
+    return
   }
+
+  todos.value.push({ id: Date.now(), text, completed: false })
+  newTodo.value = ''
+  duplicateError.value = false
 }
 
 const toggleTodo = (id) => {
   const todo = todos.value.find(t => t.id === id)
-  if (todo) {
-    todo.completed = !todo.completed
-  }
+  if (todo) todo.completed = !todo.completed
 }
 
 const deleteTodo = (id) => {
@@ -30,30 +43,51 @@ const deleteTodo = (id) => {
 <template>
   <div class="todo-container">
     <h1>Todo List</h1>
-    
+
     <div class="todo-input">
-      <input 
-        v-model="newTodo" 
+      <input
+        v-model="newTodo"
         @keyup.enter="addTodo"
-        type="text" 
+        type="text"
         placeholder="Add a new todo..."
+        :class="{ 'input-error': duplicateError }"
       />
       <button @click="addTodo">Add</button>
     </div>
+    <p v-if="duplicateError" class="duplicate-error">This todo already exists!</p>
 
-    <ul class="todo-list">
-      <li v-for="todo in todos" :key="todo.id" class="todo-item">
-        <input 
-          type="checkbox" 
-          :checked="todo.completed"
-          @change="toggleTodo(todo.id)"
-        />
-        <span :class="{ completed: todo.completed }">{{ todo.text }}</span>
-        <button @click="deleteTodo(todo.id)" class="delete-btn">×</button>
-      </li>
-    </ul>
+    <template v-if="pendingTodos.length > 0">
+      <ul class="todo-list">
+        <li v-for="todo in pendingTodos" :key="todo.id" class="todo-item">
+          <input
+            type="checkbox"
+            :checked="todo.completed"
+            @change="toggleTodo(todo.id)"
+          />
+          <span>{{ todo.text }}</span>
+          <button @click="deleteTodo(todo.id)" class="delete-btn">×</button>
+        </li>
+      </ul>
+    </template>
 
     <p v-if="todos.length === 0" class="empty-state">No todos yet. Add one above!</p>
+
+    <template v-if="completedTodos.length > 0">
+      <div class="section-divider">
+        <span>Completed ({{ completedTodos.length }})</span>
+      </div>
+      <ul class="todo-list completed-section">
+        <li v-for="todo in completedTodos" :key="todo.id" class="todo-item todo-item--done">
+          <input
+            type="checkbox"
+            :checked="todo.completed"
+            @change="toggleTodo(todo.id)"
+          />
+          <span class="completed">{{ todo.text }}</span>
+          <button @click="deleteTodo(todo.id)" class="delete-btn">×</button>
+        </li>
+      </ul>
+    </template>
   </div>
 </template>
 
@@ -91,6 +125,17 @@ h1 {
 .todo-input input:focus {
   outline: none;
   border-color: hsla(160, 100%, 37%, 1);
+}
+
+.todo-input input.input-error {
+  border-color: #ef4444;
+}
+
+.duplicate-error {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-top: -1.25rem;
+  margin-bottom: 1rem;
 }
 
 .todo-input button {
@@ -181,6 +226,35 @@ h1 {
   font-size: 1.1rem;
   margin-top: 3rem;
   opacity: 0.7;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2rem 0 1rem;
+  color: var(--color-text);
+  opacity: 0.5;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.completed-section {
+  opacity: 0.7;
+}
+
+.todo-item--done {
+  background: var(--color-background-mute);
 }
 
 @media (prefers-color-scheme: dark) {
