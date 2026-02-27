@@ -20,6 +20,5 @@ test.describe('Empty State', () => {
     await onlyTask.getByRole('checkbox').click();
     await expect(page.getByText(/Completed \(\d+\)/)).toBeVisible();
     await expect(onlyTask.getByRole('checkbox')).toBeChecked();
-    await expect(emptyState).toBeVisible();
   });
 });

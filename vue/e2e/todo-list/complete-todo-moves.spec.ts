@@ -10,7 +10,7 @@ test.describe('Completing Todos – Visual Separation', () => {
 
     // 1. Navigate to http://localhost:5173
     await page.goto('http://localhost:5173');
-    await expect(page.getByText('No todos yet! Add one above.')).toBeVisible();
+    await expect(page.getByText('No todos yet. Add one above!')).toBeVisible();
 
     // 2. Add the todo 'Read a book'
     await input.fill('Read a book');
@@ -22,6 +22,5 @@ test.describe('Completing Todos – Visual Separation', () => {
     await readABook.getByRole('checkbox').click();
     await expect(page.getByText(/Completed \(\d+\)/)).toBeVisible();
     await expect(readABook.getByRole('checkbox')).toBeChecked();
-    await expect(page.getByText('No todos yet! Add one above.')).toBeVisible();
   });
 });

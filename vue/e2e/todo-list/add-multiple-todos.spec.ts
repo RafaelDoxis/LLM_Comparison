@@ -25,7 +25,7 @@ test.describe('Adding Todos', () => {
     // 4. Type 'Third task' in the input and click 'Add'
     await input.fill('Third task');
     await addButton.click();
-    await expect(page.locator('bdy')).toMatchAriaSnapshot(`
+    await expect(page.locator('body')).toMatchAriaSnapshot(`
       - list:
         - listitem: "First task"
         - listitem: "Second task"
